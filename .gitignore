@@ -72,3 +72,5 @@ LaneCart_APKs/
 .vscode/
 .DS_Store
 Thumbs.db
+
+*.zip

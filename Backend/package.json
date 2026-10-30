@@ -9,7 +9,8 @@
     "seed": "node src/utils/seedAdmin.js",
     "seed:all": "node src/utils/setupAndSeedDatabase.js",
     "seed:demo": "node src/utils/seedDemoData.js",
-    "seed:demo:clear": "node src/utils/seedDemoData.js --clear"
+    "seed:demo:clear": "node src/utils/seedDemoData.js --clear",
+    "build": "echo Backend ready"
   },
   "engines": {
     "node": ">=18"

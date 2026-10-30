@@ -4,6 +4,7 @@
   "description": "Lane Cart unified Backend & Admin on single domain",
   "main": "server.js",
   "scripts": {
+    "build": "echo 'Build pre-compiled successfully'",
     "start": "node server.js"
   },
   "dependencies": {
@@ -23,3 +24,4 @@
     "zod": "^3.24.1"
   }
 }
+

@@ -19,7 +19,7 @@ class ApiConfig {
   /// `--dart-define=API_BASE_URL=http://your-server-ip:9100`
   static const String liveApiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://72.61.253.19:9100',
+    defaultValue: 'https://indigo-skunk-821870.hostingersite.com',
   );
 
   /// `local` | `production`. Empty = auto (debug→local, release→production).

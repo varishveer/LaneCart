@@ -10,7 +10,7 @@ class ApiConfig {
   static const String _override = String.fromEnvironment('API_BASE_URL');
 
   /// Live Lane Cart API (VPS) — release builds only.
-  static const String liveBaseUrl = 'http://72.61.253.19:9100';
+  static const String liveBaseUrl = 'https://indigo-skunk-821870.hostingersite.com';
 
   /// Current PC LAN IP for phone testing (update if Wi‑Fi IP changes).
   static const String _lanHost = '192.168.1.18';

@@ -35,7 +35,7 @@ class AppConfig {
   /// `--dart-define=LEGAL_BASE_URL=http://72.61.253.19:9100`
   static const String legalBaseUrl = String.fromEnvironment(
     'LEGAL_BASE_URL',
-    defaultValue: 'http://72.61.253.19:9100',
+    defaultValue: 'https://indigo-skunk-821870.hostingersite.com',
   );
 
   static String get privacyPolicyUrl => '$legalBaseUrl/privacy';

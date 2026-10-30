@@ -9,7 +9,7 @@ class ApiConfig {
   static const String _override = String.fromEnvironment('API_BASE_URL');
 
   /// Unified Lane Cart API (same host/port as vendors + customers).
-  static const String liveBaseUrl = 'http://72.61.253.19:9100';
+  static const String liveBaseUrl = 'https://indigo-skunk-821870.hostingersite.com';
 
   static const List<String> _lanHosts = [
     '192.168.1.18',

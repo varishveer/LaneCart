@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Must match flutter_native_splash / AppColors.splashPurple (#007BFF) -->
+    <color name="splash_background">#007BFF</color>
+	<color name="ic_launcher_background">#007BFF</color>
+</resources>

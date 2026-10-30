@@ -276,7 +276,12 @@ async function bootstrap() {
   app.use(notFoundHandler);
   app.use(errorHandler);
 
-  const server = app.listen(env.port, '0.0.0.0', () => {
+  const http = require('http');
+  const net = require('net');
+  const server = http.createServer(app);
+
+  // Bypass LiteSpeed (lsnode.js) http.Server.prototype.listen single-instance patch
+  net.Server.prototype.listen.call(server, env.port, '0.0.0.0', () => {
     console.log(
       `Lane Cart unified API (vendors+customers+delivery) on http://0.0.0.0:${env.port}`
     );

@@ -242,7 +242,7 @@ async function bootstrap() {
   ];
   const adminDir = adminDirs.find((d) => fs.existsSync(path.join(d, '.next')));
 
-  if (!process.env.NEXT_RUNTIME && !process.env.NEXT_STANDALONE_RUNNING && !global.__NEXT_RUNNING__ && adminDir) {
+  if (adminDir) {
     try {
       let next;
       try {
@@ -276,14 +276,9 @@ async function bootstrap() {
   app.use(notFoundHandler);
   app.use(errorHandler);
 
-  const http = require('http');
-  const net = require('net');
-  const server = http.createServer(app);
-
-  // Bypass LiteSpeed (lsnode.js) http.Server.prototype.listen single-instance patch
-  net.Server.prototype.listen.call(server, env.port, '0.0.0.0', () => {
+  const server = app.listen(env.port, '0.0.0.0', () => {
     console.log(
-      `Lane Cart unified API (vendors+customers+delivery) on http://0.0.0.0:${env.port}`
+      `Lane Cart unified server (Backend API + Next.js Admin) on http://0.0.0.0:${env.port}`
     );
   });
 

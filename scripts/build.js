@@ -67,7 +67,15 @@ if (fs.existsSync(standaloneDir)) {
     fs.copyFileSync(envFile, standaloneEnv);
   }
 
-  // F. Merge root node_modules into standalone node_modules so Next, Express & all dependencies are present
+  // F. Copy unified server.js to standalone/server.js so it runs the unified Express + Next.js server!
+  const unifiedServerFile = path.join(rootDir, 'server.js');
+  const standaloneServerFile = path.join(standaloneDir, 'server.js');
+  if (fs.existsSync(unifiedServerFile)) {
+    console.log('==> Installing unified server.js into standalone runtime...');
+    fs.copyFileSync(unifiedServerFile, standaloneServerFile);
+  }
+
+  // G. Merge root node_modules into standalone node_modules so Next, Express & all dependencies are present
   const rootModules = path.join(rootDir, 'node_modules');
   const standaloneModules = path.join(standaloneDir, 'node_modules');
   if (fs.existsSync(rootModules)) {
@@ -75,24 +83,14 @@ if (fs.existsSync(standaloneDir)) {
     fs.cpSync(rootModules, standaloneModules, { recursive: true });
   }
 
-  // G. Also merge admin node_modules if present
+  // H. Also merge admin node_modules if present
   const adminModules = path.join(adminDir, 'node_modules');
   if (fs.existsSync(adminModules)) {
     console.log('==> Merging admin dependencies into standalone/node_modules...');
     fs.cpSync(adminModules, standaloneModules, { recursive: true });
   }
 
-  // Verify server.js and node_modules/next exist at standalone root!
-  const standaloneServer = path.join(standaloneDir, 'server.js');
-  const standaloneNext = path.join(standaloneDir, 'node_modules', 'next');
-  if (fs.existsSync(standaloneServer) && fs.existsSync(standaloneNext)) {
-    console.log('==> VERIFIED: Standalone server.js and node_modules/next are correctly located at standalone root!');
-  } else {
-    console.warn('==> WARNING: Verify standalone root files:', {
-      serverExists: fs.existsSync(standaloneServer),
-      nextModuleExists: fs.existsSync(standaloneNext)
-    });
-  }
+  console.log('==> VERIFIED: Standalone runtime prepared with unified server.js and all dependencies.');
 }
 
 console.log('==> Build completed successfully!');

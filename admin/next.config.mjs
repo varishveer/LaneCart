@@ -24,15 +24,6 @@ const nextConfig = {
       },
     ],
   },
-  async rewrites() {
-    return [
-      { source: '/api/:path*', destination: 'http://127.0.0.1:9100/api/:path*' },
-      { source: '/health', destination: 'http://127.0.0.1:9100/health' },
-      { source: '/uploads/:path*', destination: 'http://127.0.0.1:9100/uploads/:path*' },
-      { source: '/privacy', destination: '/legal/privacy.html' },
-      { source: '/terms', destination: '/legal/terms.html' },
-    ];
-  },
 };
 
 export default nextConfig;

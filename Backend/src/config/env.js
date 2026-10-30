@@ -55,7 +55,7 @@ if (nodeEnv === 'production') {
 
 const env = {
   nodeEnv,
-  port: Number(process.env.BACKEND_PORT || 9100),
+  port: Number(process.env.PORT || process.env.BACKEND_PORT || 3000),
   useMemoryDb,
   mongodbUri,
   jwtSecret: process.env.JWT_SECRET,

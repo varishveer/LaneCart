@@ -4,9 +4,12 @@
  */
 const path = require('path');
 
-// Change working directory to Backend so environment and uploads resolve cleanly
-process.chdir(path.join(__dirname, 'Backend'));
+// Ensure working directory is set to root so .next, uploads, and Backend resolve cleanly
+process.chdir(__dirname);
+
+// Load environment variables
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+require('dotenv').config({ path: path.join(__dirname, 'Backend', '.env') });
 
 // Start the unified backend & admin server
 require('./Backend/src/server.js');
-

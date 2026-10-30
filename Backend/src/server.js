@@ -242,7 +242,7 @@ async function bootstrap() {
   ];
   const adminDir = adminDirs.find((d) => fs.existsSync(path.join(d, '.next')));
 
-  if (adminDir) {
+  if (!process.env.NEXT_RUNTIME && !process.env.NEXT_STANDALONE_RUNNING && !global.__NEXT_RUNNING__ && adminDir) {
     try {
       let next;
       try {

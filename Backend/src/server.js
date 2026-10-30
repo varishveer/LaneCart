@@ -237,6 +237,8 @@ async function bootstrap() {
     path.resolve(__dirname, '../../admin'),
     path.resolve(__dirname, '../admin'),
     path.resolve(process.cwd(), 'admin'),
+    path.resolve(process.cwd()),
+    path.resolve(__dirname, '../..'),
   ];
   const adminDir = adminDirs.find((d) => fs.existsSync(path.join(d, '.next')));
 

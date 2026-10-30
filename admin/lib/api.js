@@ -1,17 +1,16 @@
 import { buildLoginUrl } from './adminNavigation';
 
 function getResolvedUrl(envUrl, defaultPort = '9100') {
-  let url = envUrl || `http://localhost:${defaultPort}`;
+  if (envUrl && !envUrl.includes('localhost') && !envUrl.includes('127.0.0.1')) {
+    return envUrl.replace(/\/+$/, '');
+  }
   if (typeof window !== 'undefined') {
     const hostname = window.location.hostname;
     if (hostname && hostname !== 'localhost' && hostname !== '127.0.0.1') {
-      if (url.includes('localhost') || url.includes('127.0.0.1')) {
-        const protocol = window.location.protocol;
-        return `${protocol}//${hostname}:${defaultPort}`;
-      }
+      return window.location.origin;
     }
   }
-  return url;
+  return envUrl || `http://localhost:${defaultPort}`;
 }
 
 export function getApiUrl() {

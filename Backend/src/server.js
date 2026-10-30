@@ -232,6 +232,45 @@ async function bootstrap() {
   app.use('/api/admin', apiLimiter, customersAdminRoutes);
   app.use('/api/admin', apiLimiter, vendorAdminRoutes);
 
+  // —— Optional Next.js Admin Panel Integration ——
+  const adminDirs = [
+    path.resolve(__dirname, '../../admin'),
+    path.resolve(__dirname, '../admin'),
+    path.resolve(process.cwd(), 'admin'),
+  ];
+  const adminDir = adminDirs.find((d) => fs.existsSync(path.join(d, '.next')));
+
+  if (adminDir) {
+    try {
+      let next;
+      try {
+        next = require('next');
+      } catch {
+        next = require(path.join(adminDir, 'node_modules', 'next'));
+      }
+      const nextApp = next({ dev: false, dir: adminDir });
+      const handle = nextApp.getRequestHandler();
+      await nextApp.prepare();
+      console.log('Next.js Admin Panel mounted from:', adminDir);
+
+      app.all('*', (req, res, nextRoute) => {
+        if (
+          req.path.startsWith('/api') ||
+          req.path.startsWith('/uploads') ||
+          req.path === '/health' ||
+          req.path.startsWith('/legal') ||
+          req.path === '/privacy' ||
+          req.path === '/terms'
+        ) {
+          return nextRoute();
+        }
+        return handle(req, res);
+      });
+    } catch (err) {
+      console.warn('Next.js Admin integration skipped:', err.message);
+    }
+  }
+
   app.use(notFoundHandler);
   app.use(errorHandler);
 

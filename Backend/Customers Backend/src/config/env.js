@@ -55,7 +55,7 @@ const env = {
   merchantUpiId: String(
     process.env.MERCHANT_UPI_ID ||
       process.env.LANE_CART_UPI_ID ||
-      'uzaifrocks27-1@oksbi'
+      '8960213745@ptyes'
   )
     .trim()
     .toLowerCase(),

@@ -63,7 +63,7 @@ const env = {
   /** Uzaif / Lane Cart UPI — door collection QR for riders. */
   payment: {
     upiId: String(
-      process.env.LANE_CART_UPI_ID || 'uzaifrocks27-1@oksbi'
+      process.env.LANE_CART_UPI_ID || '8960213745@ptyes'
     )
       .trim()
       .toLowerCase(),

@@ -282,7 +282,7 @@ async function seedSubscriptions(vendors) {
       requestedPlan,
       amount,
       currency: 'INR',
-      upiId: 'uzaifrocks27-1@oksbi',
+      upiId: '8960213745@ptyes',
       payeeName: 'UZAIF Khan',
       paymentUtr:
         status === 'pending' && i % 3 === 0
@@ -290,7 +290,7 @@ async function seedSubscriptions(vendors) {
           : `DEMOUTR${pad(i + 1, 4)}${money(1000, 9999, i)}`,
       utrSubmittedAt: status === 'pending' && i % 3 === 0 ? null : createdAt,
       paymentNote: 'DEMO_SEED subscription',
-      qrPayload: `upi://pay?pa=uzaifrocks27-1@oksbi&pn=Lane%20Cart&am=${amount}`,
+      qrPayload: `upi://pay?pa=8960213745@ptyes&pn=Lane%20Cart&am=${amount}`,
       status,
       rejectionReason:
         status === 'rejected' ? 'UTR could not be verified' : null,
@@ -542,7 +542,7 @@ async function seedUpiPayments(orders, customers) {
       deviceId: `demo-device-${pad(i)}`,
       customerMobile: customer.mobile,
       customerVpa: `demo${pad(i)}@oksbi`,
-      merchantVpa: 'uzaifrocks27-1@oksbi',
+      merchantVpa: '8960213745@ptyes',
       merchantName: 'Lane Cart',
       amountInr: order.totalAmount || money(300, 2000, i),
       upiAppId: pick(['gpay', 'phonepe', 'paytm'], i),

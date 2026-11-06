@@ -154,11 +154,13 @@ class CartStore extends ChangeNotifier {
     final sub = displaySubtotal;
     if (sub <= 0) return 0;
     if (sub >= AppConfig.freeDeliveryMinSubtotal) return 0;
+    if (itemCount >= AppConfig.freeDeliveryMinItems) return 0;
     return AppConfig.deliveryFeeInr;
   }
 
   bool get qualifiesForFreeDelivery =>
-      displaySubtotal >= AppConfig.freeDeliveryMinSubtotal;
+      displaySubtotal >= AppConfig.freeDeliveryMinSubtotal ||
+      itemCount >= AppConfig.freeDeliveryMinItems;
 
   bool get showFreeDelivery {
     if (displaySubtotal <= 0) return false;
@@ -172,6 +174,11 @@ class CartStore extends ChangeNotifier {
 
   String? get deliveryWaivedReason => _deliveryWaivedReason;
   int get firstOrdersFreeRemaining => _firstOrdersFreeRemaining;
+  int get freeDeliveryItemsRemaining {
+    if (showFreeDelivery) return 0;
+    return (AppConfig.freeDeliveryMinItems - itemCount)
+        .clamp(0, AppConfig.freeDeliveryMinItems);
+  }
 
   void _applyQuoteFields(Map<String, dynamic> quote) {
     _quotedSubtotal = (quote['subtotal'] as num?)?.round();

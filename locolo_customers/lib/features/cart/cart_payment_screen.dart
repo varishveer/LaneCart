@@ -554,20 +554,23 @@ class _OrderSummaryCard extends StatelessWidget {
               value: '₹${formatPrice(CartStore.instance.fallbackDeliveryCharge)}',
             ),
           ],
-          if (CartStore.instance.showFreeDelivery &&
-              CartStore.instance.deliveryWaivedReason == 'first_orders' &&
-              CartStore.instance.firstOrdersFreeRemaining > 0) ...[
+          if (CartStore.instance.showFreeDelivery) ...[
             const SizedBox(height: 4),
             Text(
-              s.firstOrdersFreeDeliveryHint(
-                CartStore.instance.firstOrdersFreeRemaining,
-              ),
-              style: AppTheme.body(size: 11.5, color: AppColors.textGray),
+              CartStore.instance.deliveryWaivedReason == 'items_threshold' ||
+                      CartStore.instance.itemCount >= 3
+                  ? s.freeDeliveryThreeProductsApplied
+                  : s.freeDeliveryAbove1499,
+              style: AppTheme.body(size: 11.5, color: AppColors.mint),
             ),
           ] else if (!quoteLoading && !CartStore.instance.showFreeDelivery) ...[
             const SizedBox(height: 4),
             Text(
-              s.freeDeliveryAbove1499,
+              CartStore.instance.freeDeliveryItemsRemaining > 0
+                  ? s.freeDeliveryProductsRemainingHint(
+                      CartStore.instance.freeDeliveryItemsRemaining,
+                    )
+                  : s.freeDeliveryAbove1499OrThreeProducts,
               style: AppTheme.body(size: 11.5, color: AppColors.textGray),
             ),
           ],

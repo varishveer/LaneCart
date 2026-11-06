@@ -743,18 +743,20 @@ class _CartPricingBreakdown extends StatelessWidget {
               value: '₹${formatPrice(store.fallbackDeliveryCharge)}',
             ),
           ],
-          if (store.showFreeDelivery &&
-              store.deliveryWaivedReason == 'first_orders' &&
-              store.firstOrdersFreeRemaining > 0) ...[
+          if (store.showFreeDelivery) ...[
             const SizedBox(height: 6),
             Text(
-              s.firstOrdersFreeDeliveryHint(store.firstOrdersFreeRemaining),
-              style: AppTheme.body(size: 11.5, color: AppColors.textGray),
+              store.deliveryWaivedReason == 'items_threshold' || store.itemCount >= 3
+                  ? s.freeDeliveryThreeProductsApplied
+                  : s.freeDeliveryAbove1499,
+              style: AppTheme.body(size: 11.5, color: AppColors.mint),
             ),
           ] else if (!store.quoteLoading && !store.showFreeDelivery) ...[
             const SizedBox(height: 6),
             Text(
-              s.freeDeliveryAbove1499,
+              store.freeDeliveryItemsRemaining > 0
+                  ? s.freeDeliveryProductsRemainingHint(store.freeDeliveryItemsRemaining)
+                  : s.freeDeliveryAbove1499OrThreeProducts,
               style: AppTheme.body(size: 11.5, color: AppColors.textGray),
             ),
           ],

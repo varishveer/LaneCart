@@ -810,7 +810,9 @@ async function quoteCheckoutForDevice(deviceId, cart, couponCode = '') {
     totalAmount,
     freeDelivery: chargeQuote.freeDelivery,
     freeDeliveryMinSubtotal: chargeQuote.freeDeliveryMinSubtotal,
+    freeDeliveryMinItems: chargeQuote.freeDeliveryMinItems,
     deliveryWaivedReason: chargeQuote.deliveryWaivedReason,
+    freeDeliveryItemsRemaining: chargeQuote.freeDeliveryItemsRemaining,
     firstOrdersFreeRemaining: chargeQuote.firstOrdersFreeRemaining,
   };
 }

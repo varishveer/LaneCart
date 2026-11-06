@@ -272,6 +272,21 @@ class AppStrings {
         '₹1499+ order pe free delivery',
         'Free delivery on orders ₹1499+',
       );
+  String get freeDeliveryThreeProductsApplied => _t(
+        '3+ प्रोडक्ट पर मुफ़्त डिलीवरी लागू',
+        '3+ products par free delivery laagu',
+        'Free delivery applied on 3+ products',
+      );
+  String freeDeliveryProductsRemainingHint(int remaining) => _t(
+        'मुफ़्त डिलीवरी के लिए $remaining और प्रोडक्ट जोड़ें',
+        'Free delivery ke liye $remaining aur product jodein',
+        'Add $remaining more product${remaining == 1 ? '' : 's'} for free delivery',
+      );
+  String get freeDeliveryAbove1499OrThreeProducts => _t(
+        '3 प्रोडक्ट या ₹1499+ ऑर्डर पर मुफ़्त डिलीवरी',
+        '3 products ya ₹1499+ order pe free delivery',
+        'Free delivery on 3+ products or orders ₹1499+',
+      );
   String firstOrdersFreeDeliveryHint(int remaining) => _t(
         'Pehle 3 orders par free delivery · $remaining baaki',
         'Pehle 3 orders par free delivery · $remaining baaki',

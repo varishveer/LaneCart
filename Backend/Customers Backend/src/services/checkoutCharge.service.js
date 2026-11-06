@@ -8,11 +8,19 @@ const FREE_DELIVERY_MIN_SUBTOTAL_INR = 1499;
 const DELIVERY_FEE_INR = 50;
 const DELIVERY_CHARGE_LABEL = 'Delivery charge';
 const BUILTIN_DELIVERY_RULE_ID = 'builtin-delivery-threshold';
-const FIRST_ORDERS_FREE_DELIVERY_COUNT = 3;
+/** Adding at least this many products/items gets free delivery. */
+const FREE_DELIVERY_MIN_ITEMS_COUNT = 3;
 
 function cartLinesSubtotal(lines = []) {
   return lines.reduce(
     (sum, line) => sum + Math.max(0, Math.round(Number(line.lineTotal) || 0)),
+    0
+  );
+}
+
+function cartLinesItemCount(lines = []) {
+  return lines.reduce(
+    (sum, line) => sum + Math.max(1, Math.round(Number(line.quantity) || 1)),
     0
   );
 }
@@ -114,12 +122,6 @@ async function computeCheckoutCharges(lines = [], context = {}) {
   let platformFee = 0;
   let otherCharges = 0;
 
-  const accountOrderCount = await countAccountOrders(context);
-  const firstOrdersFreeRemaining = Math.max(
-    0,
-    FIRST_ORDERS_FREE_DELIVERY_COUNT - accountOrderCount
-  );
-
   if (!Array.isArray(lines) || !lines.length) {
     return {
       charges,
@@ -127,11 +129,14 @@ async function computeCheckoutCharges(lines = [], context = {}) {
       otherCharges,
       totalCharges: 0,
       subtotal: 0,
+      itemCount: 0,
       freeDelivery: false,
       freeDeliveryMinSubtotal: FREE_DELIVERY_MIN_SUBTOTAL_INR,
+      freeDeliveryMinItems: FREE_DELIVERY_MIN_ITEMS_COUNT,
       deliveryWaivedReason: null,
-      accountOrderCount,
-      firstOrdersFreeRemaining,
+      freeDeliveryItemsRemaining: FREE_DELIVERY_MIN_ITEMS_COUNT,
+      accountOrderCount: 0,
+      firstOrdersFreeRemaining: 0,
     };
   }
 
@@ -190,12 +195,13 @@ async function computeCheckoutCharges(lines = [], context = {}) {
   }
 
   const subtotal = cartLinesSubtotal(lines);
+  const itemCount = cartLinesItemCount(lines);
   let deliveryFee = resolveThresholdDeliveryCharge(subtotal);
   let deliveryWaivedReason = null;
 
-  if (deliveryFee > 0 && (await qualifiesForFirstOrdersFreeDelivery(context))) {
+  if (itemCount >= FREE_DELIVERY_MIN_ITEMS_COUNT) {
     deliveryFee = 0;
-    deliveryWaivedReason = 'first_orders';
+    deliveryWaivedReason = 'items_threshold';
   } else if (deliveryFee <= 0 && subtotal >= FREE_DELIVERY_MIN_SUBTOTAL_INR) {
     deliveryWaivedReason = 'subtotal_threshold';
   }
@@ -213,17 +219,25 @@ async function computeCheckoutCharges(lines = [], context = {}) {
     platformFee += deliveryFee;
   }
 
+  const freeDeliveryItemsRemaining = Math.max(
+    0,
+    FREE_DELIVERY_MIN_ITEMS_COUNT - itemCount
+  );
+
   return {
     charges,
     platformFee,
     otherCharges,
     totalCharges: platformFee + otherCharges,
     subtotal,
+    itemCount,
     freeDelivery: deliveryFee <= 0 && subtotal > 0,
     freeDeliveryMinSubtotal: FREE_DELIVERY_MIN_SUBTOTAL_INR,
+    freeDeliveryMinItems: FREE_DELIVERY_MIN_ITEMS_COUNT,
     deliveryWaivedReason,
-    accountOrderCount,
-    firstOrdersFreeRemaining,
+    freeDeliveryItemsRemaining,
+    accountOrderCount: 0,
+    firstOrdersFreeRemaining: 0,
   };
 }
 
@@ -279,9 +293,10 @@ module.exports = {
   updateRule,
   deleteRule,
   FREE_DELIVERY_MIN_SUBTOTAL_INR,
+  FREE_DELIVERY_MIN_ITEMS_COUNT,
   DELIVERY_FEE_INR,
-  FIRST_ORDERS_FREE_DELIVERY_COUNT,
   resolveThresholdDeliveryCharge,
+  cartLinesItemCount,
   countAccountOrders,
   qualifiesForFirstOrdersFreeDelivery,
 };

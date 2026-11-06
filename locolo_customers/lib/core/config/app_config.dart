@@ -13,8 +13,12 @@ class AppConfig {
   /// Delivery fee when product subtotal is below [freeDeliveryMinSubtotal].
   static const int deliveryFeeInr = 50;
 
-  /// First N orders per account get free delivery (server-authoritative).
-  static const int firstOrdersFreeDeliveryCount = 3;
+  /// Adding at least this many products/items gets free delivery.
+  static const int freeDeliveryMinItems = 3;
+
+  /// Legacy field kept for backwards compatibility.
+  @Deprecated('Use freeDeliveryMinItems')
+  static const int firstOrdersFreeDeliveryCount = 0;
 
   /// Flat platform fee — server checkout charges apply instead (admin panel).
   static const int platformFeeAmount = 0;
